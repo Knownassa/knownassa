@@ -6,6 +6,7 @@ from html import escape
 
 USER = 'Knownassa'
 OUT = Path(__file__).resolve().parents[1] / 'assets' / 'account.svg'
+FIGURES = OUT.with_name('figures.json')
 
 def api(path):
     request = urllib.request.Request('https://api.github.com' + path, headers={
@@ -16,13 +17,22 @@ def api(path):
     with urllib.request.urlopen(request, timeout=30) as response:
         return json.load(response)
 
+def figure(text, x, y, size):
+    """Draw text with the site's lettering, stored as outlines in figures.json."""
+    shapes, scale, parts = json.loads(FIGURES.read_text(encoding='utf-8')), size / 1000, []
+    for char in str(text):
+        width, outline = shapes[char]
+        if outline: parts.append(f'<path transform="translate({x:.1f} {y}) scale({scale})" d="{outline}"/>')
+        x += width * scale
+    return ''.join(parts)
+
 def render(values):
-    items = [('ACCOUNT AGE',values[0]),('PUBLIC REPOS',values[1]),('FOLLOWERS',values[2]),('STARS RECEIVED',values[3])]
-    parts = ['<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 112" role="img" aria-label="Public account metrics"><rect x=".5" y=".5" width="899" height="111" rx="10" fill="#10151b" stroke="#30363d"/><path d="M22 14H878" stroke="#39d353" stroke-width="2"/>']
+    items = [('Account age',values[0]),('Public repositories',values[1]),('Followers',values[2]),('Stars received',values[3])]
+    parts = ['<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 190" role="img" aria-label="Public account metrics">']
     for i,(label,val) in enumerate(items):
-        x=22+i*225
-        if i: parts.append(f'<path d="M{x-12} 20V92" stroke="#30363d"/>')
-        parts.append(f'<text x="{x}" y="36" fill="#8b949e" font-family="monospace" font-size="12" letter-spacing="1">{label}</text><text x="{x}" y="76" fill="#f0f6fc" font-family="Arial,sans-serif" font-weight="700" font-size="29">{escape(str(val))}</text>')
+        x=i*303
+        fill,soft=('#3041ff','#e6e9ff') if i in (0,3) else ('#121217','#b4b7cc')
+        parts.append(f'<rect x="{x}" width="291" height="190" rx="24" fill="{fill}"/><g fill="#fff">{figure(val,x+26,100,58)}</g><text x="{x+28}" y="152" fill="{soft}" font-family="-apple-system,Segoe UI,Helvetica,Arial,sans-serif" font-weight="600" font-size="23">{escape(label)}</text>')
     parts.append('</svg>')
     OUT.write_text(''.join(parts)+'\n', encoding='utf-8')
 
