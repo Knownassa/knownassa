@@ -8,4 +8,6 @@ A static page: HTML, CSS and one script, with no dependencies.
 
 To host it on Vercel, import this repository and set the root directory to `site`. The build picks up the project's production domain for the canonical address, sitemap and structured data, so redeploy after adding a custom domain.
 
-The font is Archivo, under the SIL Open Font License (see `src/fonts`). Map data in the ExposeMap picture is © OpenStreetMap contributors.
+The portrait on the ID card is `src/img/sayef.webp`. It isn't in the repository yet; without it the card shows the logo.
+
+The fonts are Anybody and Schibsted Grotesk, under the SIL Open Font License (see `src/fonts`). Map data in the ExposeMap picture is © OpenStreetMap contributors.
