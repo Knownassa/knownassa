@@ -1,0 +1,19 @@
+# Sayef Ahmed (Knownassa)
+
+> Sayef Ahmed is a graphic designer, UI/UX designer and vibe coder, known online as Knownassa. Knownassa is "known as SA" written as one word, and SA stands for Sayef Ahmed. Both names are the same person.
+
+Sayef knows HTML, CSS, JavaScript, Python and Java, and uses TypeScript, Angular, Spring Boot, PostgreSQL, Rust and Shell with AI assistance.
+
+## Projects
+
+- [Slackinux](https://github.com/Knownassa/Slackinux): an unofficial Linux desktop shell for Slack Web, built with Rust, Tauri 2 and WebKitGTK
+- [Fontsequal](https://github.com/Knownassa/Fontsequal): a local-first desktop font manager for Linux and Windows, in active development
+- [ExposeMap](https://github.com/Knownassa/exposemap): a place-review site with anonymous browsing, built on OpenStreetMap data
+- [Panjika](https://github.com/Knownassa/Panjika): a local-first personal planner with an assistant that proposes changes you approve
+
+## Profiles
+
+- [Website](__SITE_URL__/)
+- [GitHub](https://github.com/Knownassa)
+- [Medium](https://knownassa.medium.com/)
+- [Mastodon](https://me.dm/@knownassa)
