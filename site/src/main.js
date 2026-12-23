@@ -13,7 +13,7 @@
   /* ---------- Letter widths ----------
      Archivo stretches from 62% to 125%. Measuring each letter at three widths
      lets us work out any line in arithmetic, without touching layout. */
-  const MIN = 62, MID = 100, MAX = 125, WEIGHT = 500;
+  const MIN = 62, MID = 100, MAX = 125, WEIGHT = 560;
   const adv = {};
   function measure(chars) {
     const box = document.createElement('div');
@@ -52,11 +52,11 @@
   }
 
   /* ---------- The name ----------
-     The letters move through three arrangements while one blue panel follows them:
+     The letters move through three arrangements while one blue tile follows them:
      behind Ahmed, then behind SA, then behind the last two letters of knownassa. */
-  const stage = $('.name'), pin = $('.pin', stage), box = $('.glyphs'), slab = $('.slab');
-  const caps = $$('.cap', stage), mosaic = $('.mosaic'), strip = $('.strip');
-  const BAR = 60, STRIP = 72;
+  const stage = $('.name'), pin = $('.pin', stage), box = $('.glyphs'), tile = $('.tile');
+  const caps = $$('.cap', stage), leaving = $$('.badge,.intro', stage), lights = $$('.sky i');
+  const FOOT = 158;                          // room for the caption and the dock
   // [character, place in each arrangement as [line, index], or null when it is off stage]
   const CAST = [
     ['S', [0, 0], [1, 3], [0, 7], 's'], ['a', [0, 1]], ['y', [0, 2]], ['e', [0, 3]], ['f', [0, 4]],
@@ -92,33 +92,40 @@
     });
   }
 
+  // The tile hugs a run of letters, like an app icon behind them
+  function hug(first, last, up, down) {
+    const s = first.size, base = first.y + s * .834, pad = s * .05;
+    const x = first.x - first.half - pad, y = base - s * up;
+    return { x, y, w: last.x + last.half + pad - x, h: s * (up + down), r: clamp(s * .2, 20, 72) };
+  }
+
   function arrange() {
-    const wide = vw > 820, H = vh - BAR, gap = edge * .8;
-    const top = H * (wide ? .58 : .66), half = Math.round(vw / 2);
-    let A, slabA;
+    const wide = vw > 820, area = vh - FOOT, W = vw - edge * 2;
+    let A;
     if (wide) {
-      const W = half - edge - gap;
-      const size = Math.min(top * 1.02, solve('Sayef', top * 1.02, W).size, solve('Ahmed', top * 1.02, W).size);
-      const base = BAR + top - size * .25;
-      A = [setLine('Sayef', edge, W, size, base, true), setLine('Ahmed', half + gap, W, size, base)];
-      slabA = { x: half, y: BAR, w: vw - half, h: top };
+      const gap = vw * .03, half = (W - gap) / 2 - vw * .008, top = vh * .34;
+      const size = Math.min(top, solve('Sayef', top, half).size, solve('Ahmed', top, half).size);
+      const base = vh * .4 + size * .343;
+      A = [setLine('Sayef', edge, half, size, base, true), setLine('Ahmed', edge + half + gap, half, size, base)];
+      stage.style.setProperty('--mid', vh * .4 + 'px');
+      stage.style.setProperty('--tall', size * .56 + 'px');
     } else {
-      const row = top / 2, size = row * 1.02;
-      A = [setLine('Sayef', edge, vw - edge * 2, size, BAR + row - size * .2), setLine('Ahmed', edge, vw - edge * 2, size, BAR + top - size * .14)];
-      slabA = { x: 0, y: BAR + row, w: vw, h: top - row };
+      const size = Math.min(vh * .23, vw * .5, solve('Ahmed', vh * .23, W - 24).size), mid = vh * .39;
+      A = [setLine('Sayef', edge, W, size, mid - size * .14), setLine('Ahmed', edge + 12, W - 24, size, mid + size * .84)];
+      stage.style.setProperty('--mid', mid + 'px');
+      stage.style.setProperty('--tall', size + 'px');
     }
-    const area = H - STRIP, row = area / 2, sizeB = Math.min(row * 1.16, vw * .42);
-    const lift = row / 2 + sizeB * .343;
-    const B = [setLine('known', edge, vw - edge * 2, sizeB, BAR + lift), setLine('as SA', edge, vw - edge * 2, sizeB, BAR + row + lift)];
-    const s = B[1][3], left = s.x - s.half - gap;
-    const slabB = { x: left, y: BAR + row, w: vw - left, h: row };
-    const sizeC = Math.min(area * 1.05, vw * .5);
-    let C = setLine('knownassa', edge, vw - edge * 2, sizeC, 0);
-    const base = BAR + area / 2 + C[0].size * .343;
+    // Two lines and the tile have to end above the caption
+    const room = vh - FOOT - 24, sizeB = Math.min(room / 1.85, vw * .42), inset = sizeB * .05, step = sizeB * .51;
+    const midB = 24 + sizeB * .86 + (room - sizeB * 1.85) / 2, mid = (vh - FOOT * .8) / 2;
+    const B = [setLine('known', edge, W, sizeB, midB - step + sizeB * .37), setLine('as SA', edge, W - inset, sizeB, midB + step + sizeB * .343)];
+    const sizeC = Math.min(area * .95, vw * .5);
+    const C = setLine('knownassa', edge, W - vw * .012, sizeC, 0), base = mid + C[0].size * .3;
     C.forEach(g => { g.y = base - g.size * .834; });
-    const s2 = C[7], left2 = s2.x - s2.half - gap * .12;
-    const slabC = { x: left2, y: BAR, w: vw - left2, h: area };
-    return { at: [A, B, [C]], slabs: [slabA, slabB, slabC, { x: 0, y: BAR, w: vw, h: H }] };
+    return {
+      at: [A, B, [C]],
+      tiles: [hug(A[1][0], A[1][4], .84, .16), hug(B[1][3], B[1][4], .82, .14), hug(C[7], C[8], .66, .13), { x: -60, y: -60, w: vw + 120, h: vh + 64, r: 60 }]
+    };
   }
 
   const put = (el, c, g, rot = 0, fade = 1) => {
@@ -130,7 +137,8 @@
   const mix = (a, b, t) => Object.fromEntries(Object.keys(b).map(k => [k, lerp(a[k], b[k], t)]));
 
   function drawName(p) {
-    const { at, slabs } = arrange();
+    const { at, tiles } = arrange();
+    stage.classList.add('set');             // the text around the name has its place now
     const leave = ease(span(p, .03, .2)), ab = span(p, .08, .42), bc = span(p, .5, .7), fill = ease(span(p, .8, 1));
     const s1 = ease(ab), s2 = ease(bc);
     for (const g of CAST) {
@@ -143,18 +151,31 @@
       } else if (!a) {                     // known as arrives
         const from = g.at[1][0] ? { ...b, x: b.x - vw * .8 } : { ...b, y: b.y - vh * .9 };
         pos = mix(mix(from, b, t1), d, s2);
-      } else {                             // S and A ride the blue panel the whole way
+      } else {                             // S and A ride the blue tile the whole way
         pos = mix(mix(a, b, s1), d, s2);
       }
       put(g.el, g.c, pos, rot, g.low ? 1 - span(bc, .55, .85) : 1);
       if (g.low) put(g.el2, g.low, pos, 0, span(bc, .5, .75));
     }
-    const r = mix(mix(mix(slabs[0], slabs[1], s1), slabs[2], s2), slabs[3], fill);
-    slab.style.transform = `translate(${r.x.toFixed(1)}px,${r.y.toFixed(1)}px) scale(${(r.w / 100).toFixed(4)},${(r.h / 100 + .01).toFixed(4)})`;
-    mosaic.style.transform = `translateY(${(leave * 101).toFixed(2)}%)`;
-    mosaic.style.visibility = leave === 1 ? 'hidden' : '';
-    strip.style.opacity = 1 - clamp(fill * 6);
-    caps.forEach((c, i) => c.classList.toggle('on', p > .2 && p < .84 && i === (p < .56 ? 0 : 1)));
+    const r = mix(mix(mix(tiles[0], tiles[1], s1), tiles[2], s2), tiles[3], fill);
+    tile.style.width = r.w.toFixed(1) + 'px';
+    tile.style.height = r.h.toFixed(1) + 'px';
+    tile.style.borderRadius = r.r.toFixed(1) + 'px';
+    tile.style.background = fill ? `linear-gradient(${(160 + fill * 20).toFixed(1)}deg,#6d80ff,#3041ff 52%,#4a2be0)` : '';
+    tile.style.transform = `translate(${r.x.toFixed(1)}px,${r.y.toFixed(1)}px)`;
+    leaving.forEach((el, i) => {
+      el.style.transform = `translateY(${(leave * (i ? 120 : -120)).toFixed(1)}px)`;
+      el.style.opacity = 1 - leave;
+      el.style.visibility = leave === 1 ? 'hidden' : '';
+    });
+    caps.forEach((c, i) => c.classList.toggle('on', p > .22 && p < .82 && i === (p < .56 ? 0 : 1)));
+  }
+
+  function drawSky() {
+    const t = scrollY / vh;
+    lights.forEach((l, i) => {
+      l.style.transform = `translate(${(Math.sin(t * .55 + i * 2) * 16).toFixed(2)}vmax,${(Math.cos(t * .4 + i) * 13).toFixed(2)}vmax)`;
+    });
   }
 
   /* ---------- Lines that stretch to the full width ---------- */
@@ -170,6 +191,10 @@
       const size = parseFloat(getComputedStyle(f.el).fontSize);
       const r = solve(f.text, size, room(f.el));
       f.w = r.ws[0];
+      f.size = Math.min(r.size, size);
+      f.room = room(f.el);
+      f.mid = moving && f.el.closest('.say');
+      f.el.style.transform = '';
       if (r.size < size) f.el.style.fontSize = r.size + 'px';
       f.el.style.fontStretch = (moving ? MIN : f.w) + '%';
     }
@@ -179,7 +204,10 @@
       const r = f.el.getBoundingClientRect();
       if (r.bottom < -50 || r.top > vh + 50) continue;
       const end = f.el.closest('footer') ? .98 : .55;
-      f.el.style.fontStretch = lerp(MIN, f.w, ease(span(r.top / vh, 1, end))) + '%';
+      const w = lerp(MIN, f.w, ease(span(r.top / vh, 1, end)));
+      f.el.style.fontStretch = w + '%';
+      // Centred by a transform, so the stretching never counts as the layout moving
+      if (f.mid) f.el.style.transform = `translateX(${Math.max(0, (f.room - [...f.text].reduce((n, c) => n + width(c, w), 0) * f.size) / 2).toFixed(1)}px)`;
     }
   }
 
@@ -190,19 +218,20 @@
     const W = $('.know').clientWidth;
     knowMax = know.map(li => {
       li.style.fontSize = '';
-      const size = parseFloat(getComputedStyle(li).fontSize), r = solve(li.textContent, size, W - 2);
+      const size = parseFloat(getComputedStyle(li).fontSize), r = solve(li.textContent, size, W - size * .2);
       if (r.size < size) li.style.fontSize = r.size + 'px';
       return r.ws[0];
     });
   }
   function drawKnow() {
+    let best = .5, pick = null;
     know.forEach((li, i) => {
       const r = li.getBoundingClientRect();
-      if (r.bottom < 0 || r.top > vh) return;
       const near = Math.exp(-(((r.top + r.height / 2) / vh - .48) ** 2) / .025);
-      li.style.fontStretch = lerp(MIN, knowMax[i], near).toFixed(1) + '%';
-      li.classList.toggle('near', near > .72);
+      if (near > best) { best = near; pick = li; }
+      if (r.bottom > 0 && r.top < vh) li.style.fontStretch = lerp(MIN, knowMax[i], near).toFixed(1) + '%';
     });
+    know.forEach(li => li.classList.toggle('near', li === pick));
   }
 
   /* ---------- Project scenes ---------- */
@@ -291,6 +320,7 @@
       s.draw(s.now, s.loose ? .4 : 1);
       if (s.now !== to) busy = true;
     }
+    drawSky();
     drawFits();
     drawKnow();
     drawCube();
@@ -301,10 +331,10 @@
   function size() {
     vw = root.clientWidth;
     vh = pin.clientHeight && moving ? pin.clientHeight : innerHeight;
-    edge = clamp(vw * .017, 18, 30);
+    edge = clamp(vw * .034, 18, 56);
     sizeFits();
     sizeKnow();
-    const need = vw > 820 ? 70 : 290;
+    const need = vw > 820 ? 150 : 370;
     for (const s of scenes) {
       s.txt.style.alignSelf = 'start';       // measure the text itself, not its stretched panel
       s.loose = moving && s.txt.offsetHeight + need > vh;
@@ -318,12 +348,13 @@
     moving = !still.matches;
     root.classList.toggle('motion', moving);
     if (!moving) {
-      $$('.win,.shot img,.block,.know li,.cube path,.mosaic').forEach(el => el.removeAttribute('style'));
+      $$('.win,.shot img,.block,.know li,.cube path,.badge,.intro,.sky i').forEach(el => el.removeAttribute('style'));
       block.classList.remove('asking');
       know.forEach(li => li.classList.remove('near'));
       draw.fontsequal(.4);
     }
     size();
+    if (!moving) stage.classList.add('set');
   }
 
   CAST.forEach(g => { box.append(g.el); if (g.el2) box.append(g.el2); });
@@ -344,7 +375,7 @@
     stage.addEventListener('pointerleave', () => { aim = 0; wake(); });
   };
   Promise.race([
-    document.fonts.load('500 100px Archivo', 'Sayef'),
+    document.fonts.load('560 100px Archivo', 'Sayef'),
     new Promise(r => setTimeout(r, 1500))
   ]).then(start, start);
 })();

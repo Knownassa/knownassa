@@ -14,6 +14,11 @@ Sayef knows HTML, CSS, JavaScript, Python and Java, and uses TypeScript, Angular
 ## Profiles
 
 - [Website](__SITE_URL__/)
-- [GitHub](https://github.com/Knownassa)
-- [Medium](https://knownassa.medium.com/)
-- [Mastodon](https://me.dm/@knownassa)
+- [GitHub](https://github.com/Knownassa): Apps, open source and experiments
+- [LinkedIn](https://www.linkedin.com/in/knownassa): Work background and product design
+- [Dribbble](https://dribbble.com/knownassa): UI, product and brand design shots
+- [Behance](https://www.behance.net/knownassa): Brand identity and longer design projects
+- [Medium](https://knownassa.medium.com/): Writing on design, technology and Linux
+- [ItsTheSA Studio](https://itsthesa.com): My independent studio
+- [Creative Market](https://creativemarket.com/ItsTheSA): Design resources
+- [Facebook](https://www.facebook.com/knownassa): Personal updates
