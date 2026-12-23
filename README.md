@@ -1,6 +1,6 @@
-<a href="https://knownassa.vercel.app"><img src="assets/index.svg" width="100%" alt="Sayef Ahmed, known as Knownassa. Vibe coder, graphic designer and UI/UX designer." /></a>
+<a href="https://knownassa.itsthesa.com"><img src="assets/index.svg" width="100%" alt="Sayef Ahmed, known as Knownassa. Vibe coder, graphic designer and UI/UX designer." /></a>
 
-<a href="https://knownassa.vercel.app"><img src="assets/id-card.webp" align="right" width="250" alt="Sayef Ahmed’s ID card, hanging from a blue strap" /></a>
+<a href="https://knownassa.itsthesa.com"><img src="assets/id-card.webp" align="right" width="250" alt="Sayef Ahmed’s ID card, hanging from a blue strap" /></a>
 
 # Sayef Ahmed, known as Knownassa
 
@@ -8,7 +8,7 @@
 
 I build software with AI-assisted development and design interfaces and visual identities. Online I go by Knownassa, which is “known as SA” with the spaces taken out.
 
-<a href="https://knownassa.vercel.app"><img src="assets/button-site.svg" height="44" alt="Visit my site" /></a>
+<a href="https://knownassa.itsthesa.com"><img src="assets/button-site.svg" height="44" alt="Visit my site" /></a>
 <a href="https://github.com/Knownassa?tab=repositories"><img src="assets/button-work.svg" height="44" alt="All repositories" /></a>
 <a href="https://gitshine.com/stats/Knownassa"><img src="assets/button-stats.svg" height="44" alt="GitHub statistics" /></a>
 
@@ -71,4 +71,4 @@ I build software with AI-assisted development and design interfaces and visual i
 
 </details>
 
-<a href="https://knownassa.vercel.app"><img src="assets/footer.svg" width="100%" alt="knownassa" /></a>
+<a href="https://knownassa.itsthesa.com"><img src="assets/footer.svg" width="100%" alt="knownassa" /></a>
