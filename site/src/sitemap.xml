@@ -1,4 +1,11 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url><loc>__SITE_URL__/</loc><lastmod>__BUILD_DATE__</lastmod></url>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
+  <url>
+    <loc>__SITE_URL__/</loc>
+    <lastmod>__BUILD_DATE__</lastmod>
+    <image:image><image:loc>__SITE_URL__/img/share.png</image:loc></image:image>
+    <image:image><image:loc>__SITE_URL__/img/sayef.webp</image:loc></image:image>
+    <image:image><image:loc>__SITE_URL__/img/supportium.webp</image:loc></image:image>
+    <image:image><image:loc>__SITE_URL__/img/exposemap.webp</image:loc></image:image>
+  </url>
 </urlset>
