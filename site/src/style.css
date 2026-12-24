@@ -135,8 +135,8 @@ html:not(.motion) .name .news{position:static;translate:none;align-self:flex-sta
 .motion .feature.in,.motion .card.in{opacity:1;translate:0 0}
 
 .routine{display:flex;flex-direction:column;gap:5%;aspect-ratio:1264/800;padding:6%;background:radial-gradient(circle,rgb(107 122 255/.28) 1.2px,transparent 1.7px) 0 0/12px 12px,#0a0f2b;text-decoration:none}
-.routine b{font:700 clamp(18px,2.6vw,38px)/1 ui-monospace,SFMono-Regular,Menlo,monospace;color:#fff}
-.routine b span{color:var(--sky)}
+.routine b{display:flex;align-items:center;gap:.4em;font:800 clamp(20px,2.6vw,40px)/1 "Schibsted Grotesk",sans-serif;color:#fff}
+.routine b svg{width:1.15em;height:1.15em}
 .routine .week{flex:1;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));grid-template-rows:repeat(6,minmax(0,1fr));gap:2.2%}
 .routine i{border-radius:10px;transition:translate .4s}
 .routine:hover i{translate:0 -4px}
