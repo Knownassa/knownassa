@@ -3,7 +3,7 @@
 
 :root{
   --black:#050507; --coal:#121217; --blue:#3041ff; --sky:#6b7aff; --ink:#f5f6ff; --soft:#b4b7cc;
-  --bars:linear-gradient(180deg,transparent,#0a0830 14%,#141680 34%,#2430d6 60%,#3f50ff 73%,#6b7aff 86%,#b3bcff);
+  --bars:linear-gradient(180deg,#0a0830,#141680 30%,#2430d6 54%,#3f50ff 70%,#6b7aff 80%,#2430d6 92%,#0a0830);
   --edge:clamp(18px,4vw,64px);
   --bg:var(--black); --fg:var(--ink);
 }
@@ -39,10 +39,10 @@ nav .find:hover{background:#4c5bff}
 
 /* Striped light: each bar is the same gradient at its own height */
 .bars{position:absolute;z-index:-1;inset:38% 0 0;overflow:hidden;pointer-events:none}
-.bars:empty{background:var(--bars)}
+.bars:empty{background:linear-gradient(180deg,transparent,#2430d6 70%,transparent)}
 .scene .bars:empty{display:none}
 html:not(.js) .big{font-size:19vw}
-.bars i{position:absolute;top:0;bottom:0;transform-origin:50% 100%;will-change:transform;background:var(--grain,none),var(--bars)}
+.bars i{position:absolute;top:0;bottom:0;transform-origin:50% 100%;will-change:transform;background:var(--grain,none),var(--bars);-webkit-mask:linear-gradient(180deg,transparent,#000 36%,#000 76%,transparent);mask:linear-gradient(180deg,transparent,#000 36%,#000 76%,transparent)}
 .dither{position:absolute;z-index:-1;left:0;width:100%;image-rendering:pixelated;pointer-events:none}
 .dither.down{bottom:0;height:62vh;color:var(--black)}
 .dither.up{top:0;height:44vh;color:var(--black)}
@@ -340,14 +340,22 @@ a.tile{text-decoration:none;color:var(--ink)}
 .tile>h3{margin-top:auto;padding-top:28px}
 .tile.shot-tile>h3{margin-top:18px;padding-top:0}
 
-/* The gradient runs from the top as well as from the bottom */
-.bars.up{inset:0 0 auto;height:30%;transform:scaleY(-1);opacity:.75}
-.scene .bars.up:empty{display:none}
-.scene .bars.up{inset:0 0 auto;height:24%}
-.latest .bars.low{inset:auto 0 0;height:30%;opacity:.75}
-.latest .bars.up{inset:0 0 auto;height:22%}
-footer .bars.up{inset:0 0 auto;height:30%}
-.bars{-webkit-mask:linear-gradient(90deg,transparent,#000 14%,#000 86%,transparent);mask:linear-gradient(90deg,transparent,#000 14%,#000 86%,transparent)}
+
+/* One gradient along the bottom of a section, with no hard edge. Where the next
+   section has its own colour, the light settles into exactly that colour. */
+.latest .bars{inset:auto 0 0;height:min(76vh,720px)}
+.name .bars{background:linear-gradient(180deg,transparent 52%,var(--blue))}
+.scene .bars{background:linear-gradient(180deg,transparent 62%,var(--coal))}
+footer .bars{background:linear-gradient(180deg,transparent 58%,var(--blue))}
+
+/* Sections ease into each other: each one begins, or ends, in its neighbour's colour */
+.about{background-image:linear-gradient(0deg,rgb(5 5 7/1) 0vh,rgb(5 5 7/0.92) 8vh,rgb(5 5 7/0.74) 16vh,rgb(5 5 7/0.5) 24vh,rgb(5 5 7/0.26) 32vh,rgb(5 5 7/0.09) 39vh,rgb(5 5 7/0) 46vh)}
+[data-scene="fontsequal"]{background-image:linear-gradient(180deg,rgb(5 5 7/1) 0vh,rgb(5 5 7/0.92) 8vh,rgb(5 5 7/0.74) 16vh,rgb(5 5 7/0.5) 24vh,rgb(5 5 7/0.26) 32vh,rgb(5 5 7/0.09) 39vh,rgb(5 5 7/0) 46vh)}
+[data-scene="exposemap"]{background-image:linear-gradient(180deg,rgb(48 65 255/1) 0vh,rgb(48 65 255/0.92) 8vh,rgb(48 65 255/0.74) 16vh,rgb(48 65 255/0.5) 24vh,rgb(48 65 255/0.26) 32vh,rgb(48 65 255/0.09) 39vh,rgb(48 65 255/0) 46vh)}
+[data-scene="panjika"]{background-image:linear-gradient(180deg,rgb(18 18 23/1) 0vh,rgb(18 18 23/0.92) 8vh,rgb(18 18 23/0.74) 16vh,rgb(18 18 23/0.5) 24vh,rgb(18 18 23/0.26) 32vh,rgb(18 18 23/0.09) 39vh,rgb(18 18 23/0) 46vh)}
+.writing{background-image:linear-gradient(180deg,rgb(18 18 23/1) 0vh,rgb(18 18 23/0.92) 8vh,rgb(18 18 23/0.74) 16vh,rgb(18 18 23/0.5) 24vh,rgb(18 18 23/0.26) 32vh,rgb(18 18 23/0.09) 39vh,rgb(18 18 23/0) 46vh)}
+.questions{background-image:linear-gradient(180deg,rgb(5 5 7/1) 0vh,rgb(5 5 7/0.92) 8vh,rgb(5 5 7/0.74) 16vh,rgb(5 5 7/0.5) 24vh,rgb(5 5 7/0.26) 32vh,rgb(5 5 7/0.09) 39vh,rgb(5 5 7/0) 46vh),linear-gradient(0deg,rgb(5 5 7/1) 0vh,rgb(5 5 7/0.92) 8vh,rgb(5 5 7/0.74) 16vh,rgb(5 5 7/0.5) 24vh,rgb(5 5 7/0.26) 32vh,rgb(5 5 7/0.09) 39vh,rgb(5 5 7/0) 46vh)}
+.dither.cloud{-webkit-mask:linear-gradient(180deg,transparent,#000 30%,#000 70%,transparent);mask:linear-gradient(180deg,transparent,#000 30%,#000 70%,transparent)}
 
 @media(max-width:900px){
   .w4,.w8{grid-column:span 12}
