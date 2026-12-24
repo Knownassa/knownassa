@@ -125,7 +125,6 @@ a.tile{text-decoration:none;color:var(--ink)}
   .tile.m6{padding:18px;min-height:200px}
   nav{font-size:14px}
   nav a{padding:0 10px}
-  .shot-tile .screen{margin-right:-28px}
 }
 @media(prefers-reduced-motion:reduce){
   html{scroll-behavior:auto}
