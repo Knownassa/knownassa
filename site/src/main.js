@@ -73,7 +73,7 @@
   let vw = 0, vh = 0, edge = 0, px = .5, pull = 0;
 
   function place(state) {
-    const lines = STATES[state], W = vw - edge * 2, top = edge * .6, H = vh - top - 176;
+    const lines = STATES[state], W = vw - edge * 2, top = edge * .6 + 58, H = vh - top - 176;
     const size = state === 2 ? Math.min(H * 1.05, vw * .5) : H / (lines.length * .86);
     const out = [];
     let y = top + size * .03;
@@ -471,6 +471,14 @@
     }
     size();
   }
+
+  // The newest work rises in as it arrives
+  const arrive = new IntersectionObserver(list => list.forEach(e => {
+    if (!e.isIntersecting) return;
+    e.target.classList.add('in');
+    arrive.unobserve(e.target);
+  }), { threshold: .12 });
+  $$('.feature,.card').forEach(el => arrive.observe(el));
 
   // Icons only move while they are on screen
   const look = new IntersectionObserver(list => list.forEach(e => e.target.classList.toggle('on', e.isIntersecting)), { threshold: .3 });
