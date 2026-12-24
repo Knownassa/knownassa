@@ -8,7 +8,7 @@ Sayef knows HTML, CSS, JavaScript, Python and Java, and uses TypeScript, Angular
 
 - [Supportium](https://supportium.vercel.app/): an open source support bot for websites (Apache 2.0, free to self-host), code at https://github.com/Knownassa/supportium
 - [SurokkhaBridge](https://sbproject.itsthesa.com/): a community safety app prototype; not a replacement for 999
-- [CampusOS](https://campusos.itsthesa.com/): one routine, notices and attendance for a class; in development
+- [SudoCampus](https://campusos.itsthesa.com/): one routine, notices and attendance for a class; in development
 
 ## Projects
 
