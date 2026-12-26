@@ -21,7 +21,7 @@ I build software with AI-assisted development and design interfaces and visual i
 <a href="https://supportium.itsthesa.com/"><img src="assets/card-supportium.svg" width="100%" alt="Supportium: an open source support bot that points at the answer" /></a>
 <a href="https://sbproject.itsthesa.com/"><img src="assets/card-surokkhabridge.svg" width="49%" alt="SurokkhaBridge: a community safety app prototype, not a replacement for 999" /></a> <a href="https://www.sudocampus.me/"><img src="assets/card-sudocampus.svg" width="49%" alt="SudoCampus: one class routine for everyone, in development" /></a>
 
-Get Supportium's code on [GitHub](https://github.com/Knownassa/supportium).
+Get Supportium's code on [GitHub](https://github.com/Knownassa/supportium). Questions or ideas? Join the Supportium [Discord](https://discord.gg/tCdppKpEgq).
 
 ## Work
 
